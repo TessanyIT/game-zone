@@ -1,0 +1,18 @@
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: rychly-prst
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: hra.tvoje-domena.cz
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: rychly-prst
+                port:
+                  number: 80

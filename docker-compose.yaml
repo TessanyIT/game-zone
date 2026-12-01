@@ -1,0 +1,44 @@
+
+services:
+  game-zone:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: game-zone
+
+    restart: unless-stopped
+    init: true
+
+    ports:
+      - "3001:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: game-zone-tunnel
+    restart: unless-stopped
+
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --url
+      - http://game-zone:3000
+
+    depends_on:
+      game-zone:
+        condition: service_healthy
