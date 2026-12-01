@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+
+  <title>GAME ZONE | Multiplayer</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/game.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="/">🎮 GAME ZONE</a>
+  <span id="connection">● Připojuji...</span>
+</header>
+
+<main class="container">
+
+  <section id="login" class="panel login-panel">
+    <div class="hero">
+      <div class="hero-icon">🎮</div>
+      <h1>GAME ZONE</h1>
+      <p>11 her. Jeden server. Spousta zábavy.</p>
+    </div>
+
+    <label for="name">Přezdívka</label>
+    <input id="name" maxlength="20" placeholder="Tvoje přezdívka">
+
+    <button id="create" class="primary">✨ Vytvořit místnost</button>
+
+    <div class="separator">NEBO SE PŘIPOJ</div>
+
+    <label for="code">Kód místnosti</label>
+    <input id="code" maxlength="6" placeholder="ABC123">
+
+    <button id="join">🚀 Připojit se</button>
+  </section>
+
+  <section id="lobby" class="hidden">
+    <div class="panel room-header">
+      <div>
+        <span class="muted">KÓD MÍSTNOSTI</span>
+        <h2 id="room-code">------</h2>
+      </div>
+      <button id="copy-code" class="small">📋 Kopírovat</button>
+    </div>
+
+    <div class="section-title">
+      <h2>🎮 Vyber si hru</h2>
+      <p>Nové hry vyžadují minimálně 3 hráče.</p>
+    </div>
+
+    <div id="game-list" class="games-grid">
+
+      <button class="game-card" data-game="reaction">
+        <span>⚡</span><strong>Rychlý prst</strong>
+        <small>Reflexy · 2+ hráči</small>
+      </button>
+
+      <button class="game-card" data-game="quiz">
+        <span>🧠</span><strong>Kvíz Battle</strong>
+        <small>Vědomosti · 2+ hráči</small>
+      </button>
+
+      <button class="game-card" data-game="word">
+        <span>🔤</span><strong>Hádej slovo</strong>
+        <small>Slova · 2+ hráči</small>
+      </button>
+
+      <button class="game-card" data-game="tictactoe">
+        <span>⭕</span><strong>Piškvorky</strong>
+        <small>Souboj · 2+ hráči</small>
+      </button>
+
+      <button class="game-card" data-game="rps">
+        <span>✊</span><strong>Kámen, nůžky, papír</strong>
+        <small>Všichni proti sobě · 2+</small>
+      </button>
+
+      <button class="game-card" data-game="number">
+        <span>🔢</span><strong>Hádej číslo</strong>
+        <small>Tipování · 2+ hráči</small>
+      </button>
+
+      <button class="game-card new-game" data-game="dice">
+        <span>🎲</span><strong>Kostková bitva</strong>
+        <small>3–20 hráčů · NOVÁ</small>
+      </button>
+
+      <button class="game-card new-game" data-game="chain">
+        <span>🔤</span><strong>Slovní řetěz</strong>
+        <small>3–20 hráčů · NOVÁ</small>
+      </button>
+
+      <button class="game-card new-game" data-game="vote">
+        <span>🗳️</span><strong>Hlasovací souboj</strong>
+        <small>3–20 hráčů · NOVÁ</small>
+      </button>
+
+      <button class="game-card new-game" data-game="truth">
+        <span>🤔</span><strong>Pravda nebo lež</strong>
+        <small>3–20 hráčů · NOVÁ</small>
+      </button>
+
+      <button class="game-card new-game" data-game="category">
+        <span>🧠</span><strong>Slovní výzva</strong>
+        <small>3–20 hráčů · NOVÁ</small>
+      </button>
+
+    </div>
+
+    <div class="panel">
+      <h3>👥 Hráči v místnosti</h3>
+      <div id="players"></div>
+      <p id="status" class="muted">Čekáme na hráče...</p>
+      <button id="start" class="primary hidden">▶ Spustit hru</button>
+    </div>
+  </section>
+
+  <section id="playing" class="hidden">
+    <div class="panel">
+      <h2 id="game-title">Hra</h2>
+      <span id="game-round" class="muted"></span>
+    </div>
+
+    <div class="panel game-panel">
+      <h2 id="game-status">Připravte se!</h2>
+      <div id="game-content"></div>
+    </div>
+
+    <div class="panel">
+      <h3>🏆 Výsledková tabulka</h3>
+      <div id="scoreboard"></div>
+      <button id="back" class="primary hidden">🏠 Zpět do lobby</button>
+    </div>
+  </section>
+
+  <div id="error" class="error" role="status" aria-live="polite"></div>
+
+  <footer>GAME ZONE © 2026 · Powered by Socket.IO</footer>
+</main>
+
+</body>
+</html>
