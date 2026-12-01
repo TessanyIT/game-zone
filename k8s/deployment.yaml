@@ -1,21 +1,24 @@
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: rychly-prst
+  name: game-zone
+  labels:
+    app: game-zone
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: rychly-prst
+      app: game-zone
   template:
     metadata:
       labels:
-        app: rychly-prst
+        app: game-zone
     spec:
+      imagePullSecrets:
+        - name: ghcr-pull
       containers:
-        - name: rychly-prst
-          image: ghcr.io/TessanyIT/rychly-prst:latest
+        - name: game-zone
+          image: ghcr.io/tessanyit/game-zone:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
@@ -24,13 +27,13 @@ spec:
               value: "3000"
           readinessProbe:
             httpGet:
-              path: /
+              path: /health
               port: 3000
             initialDelaySeconds: 5
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /
+              path: /health
               port: 3000
             initialDelaySeconds: 15
             periodSeconds: 20

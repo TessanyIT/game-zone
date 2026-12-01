@@ -1,18 +1,24 @@
-
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: rychly-prst
+  name: game-zone
+  labels:
+    app: game-zone
+  annotations:
+    # Socket.IO používá WebSocket / long-polling – povýšení spojů a delší timeouty
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-body-size: "8m"
 spec:
   ingressClassName: nginx
   rules:
-    - host: hra.tvoje-domena.cz
+    - host: hra.kube.sspu-opava.cz
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: rychly-prst
+                name: game-zone
                 port:
                   number: 80
